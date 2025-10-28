@@ -8,6 +8,7 @@ from  tensorflow.keras import  models
 #     'собака', 'жаба', 'кінь', 'корабель', 'вантажівка'
 # ]
 from learning import MODEL_PATH
+from learning import class_names
 # MODEL_PATH = 'model.h5'
 
 if not os.path.exists(MODEL_PATH):

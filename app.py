@@ -11,7 +11,6 @@ class_names = [
     'собака', 'жаба', 'кінь', 'корабель', 'вантажівка'
 ]
 
-# Спроба імпорту tkinterdnd2 для drag&drop (необов'язково)
 try:
     from tkinterdnd2 import DND_FILES, TkinterDnD
     DND_AVAILABLE = True
@@ -19,7 +18,6 @@ except Exception:
     DND_AVAILABLE = False
 
 def preprocess_image(path):
-    # Открываем, масштабируем до 32x32, нормалізуємо
     img = Image.open(path).convert('RGB')
     img = img.resize((32, 32))
     arr = np.array(img).astype('float32') / 255.0
@@ -46,7 +44,7 @@ class App:
         self.result_label.pack(pady=8)
 
         self.img_path = None
-        # Drag & Drop support if tkinterdnd2 available
+
         if DND_AVAILABLE:
             try:
                 self.root.drop_target_register(DND_FILES)
@@ -55,10 +53,8 @@ class App:
                 pass
 
     def handle_drop(self, event):
-        # event.data може містити кілька шляхів
         path = event.data
         if path:
-            # на Windows шлях може бути у фігурних дужках
             path = path.strip('{}')
             self.set_image(path)
 
@@ -87,7 +83,6 @@ class App:
             messagebox.showwarning("No image", "Load an image first.")
             return
         if self.model is None:
-            # автозавантаження моделі якщо є
             if os.path.exists(MODEL_PATH):
                 self.model = load_model(MODEL_PATH)
             else:
