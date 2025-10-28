@@ -16,11 +16,11 @@ import matplotlib.pyplot as plt
 X_train, X_test = X_train /255.0, X_test / 255.0
 
 #Список назв класів зоображень (назв об`єктів)
-# class_names = [
-#     'літак', 'автомобіль', 'птах', 'кіт', 'олень',
-#     'собака', 'жаба', 'кінь', 'корабель', 'вантажівка'
-# ]
-from  main import  class_names
+class_names = [
+    'літак', 'автомобіль', 'птах', 'кіт', 'олень',
+    'собака', 'жаба', 'кінь', 'корабель', 'вантажівка'
+]
+# from  main import  class_names
 # Перевірка прикладів з набору данних для навчання
 # Розмір сітки зображення
 plt.figure(figsize=(8, 8))
@@ -99,7 +99,7 @@ history = model.fit(
 )
 
 #Оцінка точності
-test_loss, test_acc = model.evaluate(X_test, verbose=2)
+test_loss, test_acc = model.evaluate(X_test,y_test, verbose=2)
 print(f'\nТочність моделі на тестових даних: {test_acc: 2%}')
 
 #Графік точності
@@ -115,8 +115,8 @@ plt.title('дінаміка навчання моделі')
 plt.show()
 
 #збереження моделі
-# MODEL_PATH = 'model.h5'
-from main import MODEL_PATH
+MODEL_PATH = 'model.h5'
+# from main import MODEL_PATH
 model.save(MODEL_PATH)
 
 #Збереження данних для навчання

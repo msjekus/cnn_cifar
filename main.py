@@ -3,11 +3,12 @@ import os
 from  tensorflow.keras.models import  load_model
 from  tensorflow.keras import  models
 
-class_names = [
-    'літак', 'автомобіль', 'птах', 'кіт', 'олень',
-    'собака', 'жаба', 'кінь', 'корабель', 'вантажівка'
-]
-MODEL_PATH = 'model.h5'
+# class_names = [
+#     'літак', 'автомобіль', 'птах', 'кіт', 'олень',
+#     'собака', 'жаба', 'кінь', 'корабель', 'вантажівка'
+# ]
+from learning import MODEL_PATH
+# MODEL_PATH = 'model.h5'
 
 if not os.path.exists(MODEL_PATH):
     # LEARNING
@@ -27,3 +28,7 @@ else:
     pred = model.predict(img.reshape(1, 32, 32, 3))
     name = class_names[np.argmax(pred)]
     print(f"Name: {name}")
+
+
+def MODEL_PATH():
+    return None
